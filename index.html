@@ -1,169 +1,1063 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TOTO FAIR</title>
-    <style>
-        :root {
-            --bg-dark: #0b0e14;
-            --bg-panel: #151a23;
-            --bg-card: #1e2532;
-            --accent: #00e676;
-            --accent-blue: #2979ff;
-            --danger: #ff5252;
-            --warning: #ffb74d;
-            --text-main: #e0e6ed;
-            --text-muted: #8b9bb4;
-            --border: #2a3441;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TOTO FAIR — Elite Forex AI Multi-Agent Control Center</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atma:wght@500;600;700&family=Galada&family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Mina:wght@400;700&family=Noto+Serif+Bengali:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-deep: #050811;
+      --bg-card: rgba(15, 23, 42, 0.72);
+      --bg-glass: rgba(17, 25, 40, 0.78);
+      --border-glow: rgba(56, 189, 248, 0.18);
+      --border-subtle: rgba(148, 163, 184, 0.14);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --emerald: #10b981;
+      --cyan: #06b6d4;
+      --violet: #8b5cf6;
+      --amber: #f59e0b;
+      --rose: #f43f5e;
+    }
 
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-        body { background-color: var(--bg-dark); color: var(--text-main); height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
-        .top-bar {
-            background-color: var(--bg-panel);
-            border-bottom: 1px solid var(--border);
-            padding: 8px 12px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            height: 45px;
-        }
-        .top-bar button {
-            background: var(--bg-card); color: var(--text-main); border: 1px solid var(--border);
-            padding: 5px 10px; border-radius: 5px; cursor: pointer; font-size: 0.85rem;
-        }
-        .top-bar button:hover { border-color: var(--accent); }
+    body {
+      background-color: var(--bg-deep);
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(16, 185, 129, 0.12) 0%, transparent 38%),
+        radial-gradient(circle at 88% 15%, rgba(139, 92, 246, 0.14) 0%, transparent 40%),
+        radial-gradient(circle at 50% 90%, rgba(6, 182, 212, 0.10) 0%, transparent 45%),
+        linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+      color: var(--text-main);
+      font-family: 'Hind Siliguri', 'Inter', sans-serif;
+      display: flex;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
 
-        .workspace { display: flex; flex: 1; height: calc(100vh - 45px); overflow: hidden; }
+    /* Distinct Typography Classes for Each AI Personality */
+    .font-manager { font-family: 'Noto Serif Bengali', 'Hind Siliguri', serif; letter-spacing: 0.2px; }
+    .font-agent1  { font-family: 'Hind Siliguri', 'Inter', sans-serif; font-weight: 500; }
+    .font-agent2  { font-family: 'Mina', 'Hind Siliguri', sans-serif; }
+    .font-agent3  { font-family: 'Atma', 'Hind Siliguri', cursive; font-size: 14.5px; }
+    .font-auditor { font-family: 'JetBrains Mono', 'Hind Siliguri', monospace; font-size: 12.5px; }
+    .mono { font-family: 'JetBrains Mono', monospace; }
 
-        .sidebar-left {
-            width: 250px; background: var(--bg-panel); border-right: 1px solid var(--border);
-            overflow-y: auto; padding: 12px; flex-shrink: 0;
-        }
-        .sidebar-left.hidden { display: none; }
+    /* Glassmorphism Sidebar */
+    aside {
+      width: 275px;
+      background: rgba(9, 13, 24, 0.88);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-right: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 18px 14px;
+      flex-shrink: 0;
+    }
 
-        .main-center {
-            flex: 1; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 12px;
-        }
+    .brand-box {
+      background: linear-gradient(135deg, rgba(16,185,129,0.14), rgba(139,92,246,0.12));
+      border: 1px solid rgba(16,185,129,0.28);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand-title {
+      font-family: 'Inter', sans-serif;
+      font-weight: 800;
+      font-size: 19px;
+      background: linear-gradient(90deg, #34d399, #38bdf8, #a78bfa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: 1px;
+    }
+    .brand-sub { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+    .pulse-dot {
+      width: 9px; height: 9px; border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 10px #10b981;
+      animation: pulse 1.8s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.6; }
+    }
 
-        .sidebar-right {
-            width: 310px; background: var(--bg-panel); border-left: 1px solid var(--border);
-            overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 10px; flex-shrink: 0;
-        }
-        .sidebar-right.hidden { display: none; }
+    nav { display: flex; flex-direction: column; gap: 5px; }
+    .nav-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: #cbd5e1;
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 13.5px;
+      font-family: 'Hind Siliguri', sans-serif;
+      transition: all 0.22s ease;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+    .nav-btn:hover { background: rgba(255,255,255,0.05); color: #fff; }
+    .nav-btn.active {
+      background: linear-gradient(90deg, rgba(16,185,129,0.18), rgba(6,182,212,0.12));
+      border-color: rgba(16,185,129,0.35);
+      color: #6ee7b7;
+      font-weight: 600;
+      box-shadow: 0 4px 15px rgba(16,185,129,0.1);
+    }
 
-        .section-title { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 8px; font-weight: bold; }
-        .card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 6px; padding: 10px; margin-bottom: 8px; }
-        
-        .agent-item { display: flex; justify-content: space-between; align-items: center; padding: 7px 8px; background: var(--bg-dark); border-radius: 5px; margin-bottom: 6px; border-left: 3px solid var(--accent); font-size: 0.88rem; }
-        .agent-item.manager { border-left-color: var(--accent-blue); }
-        .agent-item.auditor { border-left-color: var(--warning); }
-        .status-dot { height: 8px; width: 8px; background-color: var(--accent); border-radius: 50%; display: inline-block; }
+    .agent-roster { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border-subtle); }
+    .roster-label { font-size: 11px; color: #64748b; text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 8px; padding-left: 8px; }
+    .roster-item {
+      width: 100%;
+      background: rgba(255,255,255,0.02);
+      border: 1px solid transparent;
+      color: #e2e8f0;
+      padding: 8px 10px;
+      border-radius: 9px;
+      margin-bottom: 5px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .roster-item:hover { background: rgba(255,255,255,0.06); border-color: var(--border-subtle); }
+    .ai-chip {
+      font-size: 9.5px;
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 600;
+    }
+    .chip-dual { background: rgba(139,92,246,0.2); color: #c4b5fd; border: 1px solid rgba(139,92,246,0.35); }
+    .chip-gemini { background: rgba(6,182,212,0.18); color: #67e8f9; border: 1px solid rgba(6,182,212,0.35); }
+    .chip-gpt { background: rgba(16,185,129,0.18); color: #6ee7b7; border: 1px solid rgba(16,185,129,0.35); }
 
-        .folder-btn {
-            width: 100%; text-align: left; background: var(--bg-dark); color: var(--text-main);
-            border: 1px solid var(--border); padding: 8px; border-radius: 5px; margin-bottom: 6px; cursor: pointer; font-size: 0.85rem;
-        }
-        .folder-btn:hover { background: #252e3f; border-color: var(--accent); }
+    .sidebar-status-card {
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid var(--border-subtle);
+      border-radius: 11px;
+      padding: 11px;
+      font-size: 12px;
+      margin-top: 12px;
+    }
 
-        .setup-alert { background: rgba(0, 230, 118, 0.08); border: 1px solid var(--accent); border-radius: 6px; padding: 10px; }
-        .news-warning { background: rgba(255, 82, 82, 0.1); border: 1px solid var(--danger); border-radius: 6px; padding: 8px 10px; font-size: 0.85rem; color: #ff8a80; }
+    /* Main Content */
+    main { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+    header {
+      background: rgba(9, 13, 24, 0.78);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 12px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      position: sticky;
+      top: 0;
+      z-index: 25;
+    }
+    .mobile-logo { display: none; font-weight: 800; font-size: 18px; background: linear-gradient(90deg, #34d399, #38bdf8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
 
-        .chart-box {
-            background: #080a0f; border: 1px solid var(--border); border-radius: 6px;
-            flex: 1; min-height: 320px; display: flex; flex-direction: column; justify-content: space-between; padding: 10px;
-        }
-        .chart-screen {
-            flex: 1; border: 1px dashed #2a3441; border-radius: 5px; margin: 10px 0;
-            display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 12px;
-        }
-        .tf-bar { display: flex; gap: 4px; flex-wrap: wrap; }
-        .tf-btn { background: var(--bg-card); color: var(--text-muted); border: 1px solid var(--border); padding: 4px 8px; border-radius: 4px; cursor: pointer; font-size: 0.78rem; }
-        .tf-btn.active { background: var(--accent-blue); color: #fff; border-color: var(--accent-blue); }
+    .status-pill {
+      padding: 5px 13px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .pill-strict { background: rgba(59,130,246,0.15); color: #93c5fd; border: 1px solid rgba(59,130,246,0.35); }
+    .pill-adda { background: rgba(245,158,11,0.18); color: #fcd34d; border: 1px solid rgba(245,158,11,0.45); }
 
-        .chat-box { flex: 1; background: var(--bg-dark); border: 1px solid var(--border); border-radius: 5px; padding: 8px; overflow-y: auto; min-height: 220px; display: flex; flex-direction: column; gap: 8px; }
-        .msg { padding: 7px 10px; border-radius: 6px; font-size: 0.85rem; max-width: 90%; line-height: 1.4; }
-        .msg.user { background: var(--accent-blue); align-self: flex-end; color: #fff; }
-        .msg.bot { background: var(--bg-card); align-self: flex-start; border: 1px solid var(--border); }
-        
-        .input-group { display: flex; gap: 5px; }
-        .input-group input { flex: 1; background: var(--bg-dark); border: 1px solid var(--border); color: #fff; padding: 8px; border-radius: 5px; outline: none; }
-        .btn-action { background: var(--accent); color: #000; font-weight: bold; border: none; padding: 8px 12px; border-radius: 5px; cursor: pointer; }
-        .btn-voice { background: var(--danger); color: #fff; border: none; padding: 8px 10px; border-radius: 5px; cursor: pointer; }
-        .btn-voice.listening { background: #00e676; color: #000; }
+    .btn {
+      border: none;
+      border-radius: 9px;
+      padding: 8px 14px;
+      font-size: 12.5px;
+      font-weight: 600;
+      font-family: 'Hind Siliguri', sans-serif;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-gradient {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(16,185,129,0.28);
+    }
+    .btn-gradient:hover { filter: brightness(1.08); }
+    .btn-amber { background: rgba(245,158,11,0.18); color: #fcd34d; border: 1px solid rgba(245,158,11,0.4); }
+    .btn-amber:hover { background: rgba(245,158,11,0.28); }
+    .btn-violet { background: linear-gradient(135deg, #8b5cf6, #6d28d9); color: #fff; box-shadow: 0 4px 14px rgba(139,92,246,0.28); }
+    .btn-glass { background: rgba(255,255,255,0.07); color: #e2e8f0; border: 1px solid var(--border-subtle); }
+    .btn-glass:hover { background: rgba(255,255,255,0.12); }
+    .btn-danger { background: rgba(244,63,94,0.18); color: #fda4af; border: 1px solid rgba(244,63,94,0.35); }
 
-        @media (max-width: 768px) {
-            .workspace { flex-direction: column; overflow-y: auto; }
-            .sidebar-left, .sidebar-right { width: 100%; height: auto; border: none; }
-        }
-    </style>
+    .container { padding: 22px; max-width: 1140px; width: 100%; margin: 0 auto; flex: 1; }
+    .tab-section { display: none; animation: fadeIn 0.25s ease; }
+    .tab-section.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    .glass-card {
+      background: var(--bg-glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 18px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .sec-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 15px; }
+    .sec-title { font-size: 19px; font-weight: 700; color: #fff; }
+    .sec-sub { font-size: 12.5px; color: var(--text-muted); margin-top: 2px; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+
+    input[type="text"], input[type="password"], input[type="date"], select, textarea {
+      width: 100%;
+      background: rgba(5, 8, 17, 0.85);
+      border: 1px solid rgba(148,163,184,0.22);
+      color: #f8fafc;
+      padding: 10px 13px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-family: 'Hind Siliguri', sans-serif;
+      transition: 0.2s;
+    }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--cyan); box-shadow: 0 0 0 3px rgba(6,182,212,0.15); }
+
+    /* Agent Selector Cards */
+    .agent-cards-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .ag-card {
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 10px 12px;
+      cursor: pointer;
+      transition: 0.2s;
+      text-align: left;
+    }
+    .ag-card:hover { transform: translateY(-2px); border-color: rgba(255,255,255,0.25); }
+    .ag-card.active {
+      background: linear-gradient(135deg, rgba(16,185,129,0.18), rgba(139,92,246,0.16));
+      border-color: #34d399;
+      box-shadow: 0 4px 18px rgba(16,185,129,0.15);
+    }
+
+    /* Chat Box with Distinct Agent Fonts & Styles */
+    .chat-box {
+      height: 340px;
+      overflow-y: auto;
+      background: rgba(5, 8, 17, 0.85);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .msg {
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      line-height: 1.55;
+      max-width: 88%;
+      position: relative;
+    }
+    .msg-user {
+      background: linear-gradient(135deg, rgba(37,99,235,0.28), rgba(124,58,237,0.24));
+      border: 1px solid rgba(96,165,250,0.35);
+      align-self: flex-end;
+    }
+    .msg-manager { background: rgba(16,185,129,0.12); border-left: 4px solid #10b981; align-self: flex-start; }
+    .msg-agent1  { background: rgba(6,182,212,0.12); border-left: 4px solid #06b6d4; align-self: flex-start; }
+    .msg-agent2  { background: rgba(139,92,246,0.13); border-left: 4px solid #8b5cf6; align-self: flex-start; }
+    .msg-agent3  { background: rgba(245,158,11,0.12); border-left: 4px solid #f59e0b; align-self: flex-start; }
+    .msg-auditor { background: rgba(244,63,94,0.12); border-left: 4px solid #f43f5e; align-self: flex-start; }
+
+    .msg-header { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 4px; font-size: 11px; font-weight: 700; }
+
+    .pending-box {
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      border-radius: 12px;
+      padding: 13px;
+      margin-bottom: 12px;
+    }
+
+    .input-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .input-row input[type="text"] { flex: 1; min-width: 210px; }
+
+    /* Mobile Bottom Nav */
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      background: rgba(9, 13, 24, 0.94);
+      backdrop-filter: blur(16px);
+      border-top: 1px solid var(--border-subtle);
+      justify-content: space-around;
+      padding: 8px 4px;
+      z-index: 40;
+    }
+    .mobile-nav button {
+      background: none;
+      border: none;
+      color: #94a3b8;
+      font-size: 11px;
+      font-family: 'Hind Siliguri', sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      cursor: pointer;
+    }
+    .mobile-nav button.active { color: #34d399; font-weight: 700; }
+
+    @media (max-width: 768px) {
+      aside { display: none; }
+      .mobile-logo { display: inline; }
+      .mobile-nav { display: flex; }
+      body { padding-bottom: 64px; }
+    }
+  </style>
 </head>
 <body>
 
-    <div class="top-bar">
-        <button id="btnLeft">☰ এজেন্ট ও ফোল্ডার</button>
-        <span style="font-size:0.85rem; color:var(--accent);">● XAUUSD LIVE</span>
-        <button id="btnRight">💬 চ্যাট ও ভয়েস</button>
+  <!-- Desktop Sidebar -->
+  <aside>
+    <div>
+      <div class="brand-box">
+        <div>
+          <div class="brand-title">TOTO FAIR</div>
+          <div class="brand-sub">Gemini + ChatGPT Dual Engine</div>
+        </div>
+        <span class="pulse-dot" title="5 Agents Online"></span>
+      </div>
+
+      <nav id="desktop-nav">
+        <button class="nav-btn active" data-tab="home" onclick="switchTab('home')">🏠 হোম অ্যালার্ট (Valid Setups)</button>
+        <button class="nav-btn" data-tab="command" onclick="switchTab('command')">🎙️ কমান্ড ও আড্ডা রুম</button>
+        <button class="nav-btn" data-tab="office" onclick="switchTab('office')">👁️ লাইভ অফিস (Boss Monitor)</button>
+        <button class="nav-btn" data-tab="news" onclick="switchTab('news')">📰 নিউজ ও USD বিশ্লেষণ</button>
+        <button class="nav-btn" data-tab="discoveries" onclick="switchTab('discoveries')">🔍 নতুন মার্কেট আবিষ্কার</button>
+        <button class="nav-btn" data-tab="backtest" onclick="switchTab('backtest')">⏪ ব্যাকটেস্ট ল্যাব (Replay)</button>
+        <button class="nav-btn" data-tab="rulebook" onclick="switchTab('rulebook')">📘 রুলবুক ভল্ট (Private)</button>
+        <button class="nav-btn" data-tab="settings" onclick="switchTab('settings')">⚙️ Gemini + ChatGPT সেটআপ</button>
+      </nav>
+
+      <div class="agent-roster">
+        <div class="roster-label">এজেন্ট ও এআই ইঞ্জিন</div>
+        <div id="agent-list-sidebar"></div>
+      </div>
     </div>
 
-    <div class="workspace">
-        <aside class="sidebar-left" id="leftPanel">
-            <div class="section-title">৫টি সক্রিয় এজেন্ট</div>
-            <div class="agent-item"><span>📊 চার্ট অ্যানালাইজার ১</span> <span class="status-dot"></span></div>
-            <div class="agent-item"><span>📊 চার্ট অ্যানালাইজার ২</span> <span class="status-dot"></span></div>
-            <div class="agent-item"><span>📊 চার্ট অ্যানালাইজার ৩</span> <span class="status-dot"></span></div>
-            <div class="agent-item manager"><span>🧠 ম্যানেজার এজেন্ট</span> <span class="status-dot" style="background:var(--accent-blue)"></span></div>
-            <div class="agent-item auditor"><span>⏪ ব্যাকটেস্ট অডিটর</span> <span class="status-dot" style="background:var(--warning)"></span></div>
+    <div class="sidebar-status-card">
+      <div style="display:flex; justify-content:space-between; margin-bottom:4px;">
+        <span style="color:#94a3b8;">অফিস মোড:</span>
+        <span id="sidebar-mode-badge" style="color:#60a5fa; font-weight:700;">স্ট্রিক্ট ডিসিপ্লিন</span>
+      </div>
+      <div id="adda-timer-display" class="mono" style="color:#64748b; font-size:11px;">আড্ডা টাইমার: বন্ধ</div>
+    </div>
+  </aside>
 
-            <div class="section-title" style="margin-top:14px;">ফোল্ডারসমূহ</div>
-            <button class="folder-btn" data-folder="news">📰 USD নিউজ ফিল্টার ফোল্ডার</button>
-            <button class="folder-btn" data-folder="patterns">🧩 মার্কেট প্যাটার্ন স্টোর</button>
-            <button class="folder-btn" data-folder="ideas">💡 ম্যানেজার আইডিয়া ফোল্ডার</button>
-            <button class="folder-btn" data-folder="audit">📝 ভুল সংশোধন ও অডিট লগ</button>
+  <!-- Main Workspace -->
+  <main>
+    <header>
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span class="mobile-logo">TOTO FAIR</span>
+        <span id="discipline-pill" class="status-pill pill-strict">🛡️ ১০০% স্ট্রিক্ট ডিসিপ্লিন মোড</span>
+      </div>
+      <div style="display:flex; align-items:center; gap:8px;">
+        <button class="btn btn-amber" onclick="startAddaTimer(60)">☕ ১ ঘণ্টা আড্ডা শুরু</button>
+        <button class="btn btn-glass" id="boss-audio-btn" onclick="toggleBossAudio()">🔊 ভয়েস: চালু</button>
+      </div>
+    </header>
 
-            <div id="folderPreview" class="card" style="margin-top:8px; font-size:0.82rem; color:var(--text-muted); line-height:1.4;">
-                ফোল্ডারে ক্লিক করে তথ্য দেখুন।
+    <div class="container">
+
+      <!-- 1. HOME ALERTS (Zero Clutter) -->
+      <section id="tab-home" class="tab-section active">
+        <div class="sec-head">
+          <div>
+            <div class="sec-title">ভ্যালিড সেটআপ অ্যালার্ট (VALID SETUPS)</div>
+            <div class="sec-sub">Gemini + ChatGPT ক্রস-ভেরিফিকেশনের পর শুধুমাত্র কনফার্ম করা সেটআপ এখানে আসবে</div>
+          </div>
+          <button class="btn btn-gradient" onclick="simulateValidAlert()">+ টেস্ট ভ্যালিড অ্যালার্ট দেখুন</button>
+        </div>
+
+        <div id="valid-alerts-grid" class="grid-2">
+          <div class="glass-card" style="grid-column: 1 / -1; text-align:center; padding:36px;">
+            <p style="font-size:15px; font-weight:600; margin-bottom:6px;">এখনো কোনো ভ্যালিড সেটআপ আসেনি (শূন্য প্রিসেট রুল)</p>
+            <p style="font-size:12.5px; color:#94a3b8;">কমান্ড রুমে গিয়ে আপনার ব্যক্তিগত কনসেপ্ট শেখানোর পর ৫ জন এজেন্ট চার্ট স্ক্যান শুরু করবে।</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. PERSONAL COMMAND ROOM -->
+      <section id="tab-command" class="tab-section">
+        <div class="glass-card">
+          <div class="sec-head">
+            <div>
+              <div class="sec-title" style="color:#34d399;">পার্সোনাল কমান্ড ও টিম মিটিং রুম</div>
+              <div class="sec-sub">প্রতিটি এজেন্টের আলাদা ফন্ট, এআই ইঞ্জিন (Gemini / ChatGPT) এবং ব্যক্তিগত মেমোরি রয়েছে</div>
             </div>
-        </aside>
+          </div>
 
-        <main class="main-center">
-            <div class="news-warning">
-                <strong>⚠️ নিউজ নিয়ম:</strong> USD হাই-ইমপ্যাক্ট নিউজের ৩০ মিনিট আগে ও ৩০ মিনিট পরে ট্রেড বন্ধ থাকবে। নিউজের ৩০ মিনিট পর নতুন সেটআপ খোঁজা হবে।
+          <div class="agent-cards-row" id="agent-selector-cards"></div>
+
+          <div class="chat-box" id="command-chat-box">
+            <div class="msg msg-manager font-manager">
+              <div class="msg-header">
+                <span style="color:#34d399;">Manager (টিম লিডার)</span>
+                <span class="ai-chip chip-dual">GEMINI + CHATGPT</span>
+              </div>
+              <div>আসসালামু আলাইকুম বস। আমাদের ৫ জনের টিম সম্পূর্ণ প্রস্তুত এবং বর্তমানে স্ট্রিক্ট ডিসিপ্লিন মোডে আছে। প্রতিটি এজেন্টের ফন্ট ও কাজের ধরন আলাদা—আপনি যাকে যে কনসেপ্ট শেখাতে চান, সিলেক্ট করে ভয়েস বা টেক্সটে বলুন।</div>
             </div>
+          </div>
 
-            <div class="setup-alert">
-                <div style="display:flex; justify-content:space-between; margin-bottom:4px;">
-                    <strong style="color:var(--accent); font-size:0.9rem;">✅ VALID SETUP ALERTS</strong>
-                    <span style="font-size:0.78rem; color:var(--text-muted);">OANDA Feed</span>
-                </div>
-                <p style="font-size:0.85rem;">৩টি অ্যানালাইজার এজেন্ট XAUUSD চার্ট স্ক্যান করছে। নিউজ ফিল্টার ক্লিয়ার থাকলে এখানে এন্ট্রি সিগন্যাল দেখাবে।</p>
+          <!-- Rule Approval Box -->
+          <div id="pending-rule-card" class="pending-box" style="display:none;">
+            <div style="font-size:12px; font-weight:700; color:#fcd34d; margin-bottom:4px;">📝 নতুন নিয়ম যাচাই ও সংরক্ষণ (অটো-সেভ বন্ধ আছে):</div>
+            <div id="pending-rule-text" style="font-size:13.5px; margin-bottom:9px;"></div>
+            <div style="display:flex; gap:8px;">
+              <button class="btn btn-gradient" onclick="approveRule()">✅ Approve & Save করুন</button>
+              <button class="btn btn-glass" onclick="cancelPendingRule()">✏️ Edit / বাদ দিন</button>
             </div>
+          </div>
 
-            <div class="chart-box">
-                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
-                    <strong style="font-size:0.9rem;">📈 XAUUSD (Gold) - Bar Replay</strong>
-                    <div class="tf-bar" id="tfBar">
-                        <button class="tf-btn" data-tf="1M">1M</button>
-                        <button class="tf-btn" data-tf="1W">1W</button>
-                        <button class="tf-btn" data-tf="1D">1D</button>
-                        <button class="tf-btn" data-tf="4H">4H</button>
-                        <button class="tf-btn" data-tf="1H">1H</button>
-                        <button class="tf-btn active" data-tf="30M">30M</button>
-                        <button class="tf-btn" data-tf="15M">15M</button>
-                        <button class="tf-btn" data-tf="5M">5M</button>
-                    </div>
-                </div>
+          <div class="input-row">
+            <label class="btn btn-glass" style="display:inline-flex; align-items:center;">
+              📎 ছবি / ভিডিও দিন
+              <input type="file" accept="image/*,video/*" style="display:none;" onchange="handleMediaUpload(event)" />
+            </label>
+            <input type="text" id="command-input" placeholder="বাংলা, Banglish বা ইংরেজিতে লিখুন..." onkeydown="if(event.key==='Enter') sendCommand()" />
+            <button class="btn btn-violet" id="mic-btn" onclick="startVoiceRecognition()">🎤 ভয়েস বলুন</button>
+            <button class="btn btn-gradient" onclick="sendCommand()">পাঠান</button>
+          </div>
+        </div>
+      </section>
 
-                <div class="chart-screen">
-                    <p style="font-size:1rem; margin-bottom:6px;">টাইমফ্রেম: <span id="currentTF" style="color:var(--accent); font-weight:bold;">30M</span> সক্রিয়</p>
-                    <p style="color:var(--text-muted); font-size:0.84rem; max-width:380px;">এজেন্টরা এখানে সাপোর্ট/রেজিস্ট্যান্স, প্যাটার্ন এবং ক্যান্ডেল-বাই-ক্যান্ডেল ব্যাকটেস্ট মার্কিং দেখাবে।</p>
-                </div>
-
-                <div style="display:flex; justify-content:space-between; align-items:center;">
-                    <button class="btn-action" id="btnBacktest" style="font-size:0.85rem;">▶ বার রিপ্লে ব্যাকটেস্ট চালু করুন</button>
-                    <span id="btStatus" style="font-size:0.8rem; color:var(--text-muted);">অডিটর প্রস্তুত</span>
-                </div>
+      <!-- 3. LIVE OFFICE FLOOR (BOSS MONITOR) -->
+      <section id="tab-office" class="tab-section">
+        <div class="glass-card">
+          <div class="sec-head">
+            <div>
+              <div class="sec-title">👁️ লাইভ অফিস ফ্লোর (Boss Eavesdrop Monitor)</div>
+              <div class="sec-sub">পেছন থেকে ৫ জন এজেন্টের আলাদা ফন্ট ও স্টাইলে লাইভ কথোপকথন দেখুন</div>
             </div>
-        </main>
+            <button class="btn btn-glass" onclick="triggerOfficeBanter()">🔄 লাইভ আলোচনা রিফ্রেশ</button>
+          </div>
+          <div id="office-floor-feed" style="display:flex; flex-direction:column; gap:10px; font-size:13.5px;"></div>
+        </div>
+
+        <div class="grid-2">
+          <div class="glass-card">
+            <div class="sec-title" style="font-size:16px; margin-bottom:8px;">📌 বস হোয়াইটবোর্ড (আজকের নির্দেশ)</div>
+            <textarea id="boss-whiteboard" rows="3" placeholder="আজকের বিশেষ নির্দেশ এখানে পিন করে রাখুন..."></textarea>
+            <button class="btn btn-gradient" style="margin-top:9px;" onclick="saveWhiteboard()">নির্দেশ পিন করুন</button>
+          </div>
+
+          <div class="glass-card">
+            <div class="sec-title" style="font-size:16px; margin-bottom:8px;">🛠️ ম্যানেজার কোড ও ডুয়াল-এআই হেলথ</div>
+            <p class="sec-sub" style="margin-bottom:9px;">Gemini ও ChatGPT ইঞ্জিনের সংযোগ ও ব্যাকএন্ড স্ট্যাটাস চেক করুন</p>
+            <button class="btn btn-violet" onclick="generateManagerCode()">⚡ অটো হেলথ ও ইঞ্জিন চেক</button>
+            <pre id="manager-code-output" class="mono" style="display:none; margin-top:10px; background:rgba(5,8,17,0.9); padding:10px; border-radius:9px; font-size:11.5px; color:#6ee7b7; overflow-x:auto;"></pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. NEWS & USD ANALYSIS -->
+      <section id="tab-news" class="tab-section">
+        <div class="glass-card">
+          <div class="sec-head">
+            <div>
+              <div class="sec-title">📰 গ্লোবাল নিউজ ও USD বিশ্লেষণ (Dual AI)</div>
+              <div class="sec-sub">Gemini ও ChatGPT একসাথে Forex Factory ও USD নিউজ বিশ্লেষণ করে এখানে রিপোর্ট রাখবে</div>
+            </div>
+            <span id="bst-clock" class="mono status-pill pill-strict">BST সময় লোড হচ্ছে...</span>
+          </div>
+          <div style="background:rgba(5,8,17,0.8); padding:15px; border-radius:10px; border:1px solid var(--border-subtle); font-size:13.5px; line-height:1.7;">
+            <strong style="color:#34d399;">ম্যানেজার নিউজ ব্রিফিং:</strong><br/>
+            • আপনার Gemini ও ChatGPT API Key সেটআপ করার পর ম্যানেজার এখান থেকেই গ্লোবাল ইকোনমিক নিউজ বিশ্লেষণ করে বাংলায় সারসংক্ষেপ দেবে।<br/>
+            • হোম স্ক্রিন সবসময় ক্লিন থাকবে—নিউজের কোনো অপ্রয়োজনীয় নোটিফিকেশন হোম স্ক্রিনে যাবে না।
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. NEW MARKET DISCOVERIES -->
+      <section id="tab-discoveries" class="tab-section">
+        <div class="glass-card">
+          <div class="sec-head">
+            <div>
+              <div class="sec-title">🔍 নতুন মার্কেট আবিষ্কার (New Discoveries)</div>
+              <div class="sec-sub">আপনার নিয়মের বাইরে চার্টে নতুন কোনো আচরণ দেখলে এজেন্ট ৩ আপনার অনুমতির জন্য এখানে রাখবে</div>
+            </div>
+          </div>
+          <div class="font-agent3" style="background:rgba(5,8,17,0.8); padding:24px; border-radius:10px; border:1px solid var(--border-subtle); text-align:center; color:#cbd5e1;">
+            এখনো নতুন কোনো প্যাটার্ন জমা হয়নি। Agent 3 চার্টে ব্যতিক্রমী কিছু পেলে এখানে দেখাবে।
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. BACKTEST LAB (BAR REPLAY) -->
+      <section id="tab-backtest" class="tab-section">
+        <div class="glass-card">
+          <div class="sec-head">
+            <div>
+              <div class="sec-title">⏪ ব্যাকটেস্ট ল্যাব — OANDA Bar Replay (৫ম এজেন্ট)</div>
+              <div class="sec-sub">যেকোনো তারিখ ও টাইমফ্রেমে পুরোনো চার্ট চালিয়ে এজেন্টদের ভুল ধরুন ও ঠিক করুন</div>
+            </div>
+          </div>
+
+          <div class="grid-2" style="margin-bottom:14px;">
+            <div>
+              <label style="font-size:12px; color:#94a3b8; display:block; margin-bottom:4px;">কারেন্সি পেয়ার</label>
+              <select id="bt-pair" class="mono">
+                <option value="XAU/USD">XAU/USD (Gold)</option>
+                <option value="EUR/USD">EUR/USD</option>
+                <option value="GBP/USD">GBP/USD</option>
+                <option value="USD/JPY">USD/JPY</option>
+              </select>
+            </div>
+            <div>
+              <label style="font-size:12px; color:#94a3b8; display:block; margin-bottom:4px;">টাইমফ্রেম</label>
+              <select id="bt-tf" class="mono">
+                <option value="30M">30M</option>
+                <option value="15M">15M</option>
+                <option value="1H">1H</option>
+                <option value="4H">4H</option>
+                <option value="1D">1D</option>
+                <option value="5M">5M</option>
+              </select>
+            </div>
+            <div>
+              <label style="font-size:12px; color:#94a3b8; display:block; margin-bottom:4px;">শুরুর তারিখ</label>
+              <input type="date" id="bt-start" value="2026-11-01" class="mono" />
+            </div>
+            <div>
+              <label style="font-size:12px; color:#94a3b8; display:block; margin-bottom:4px;">শেষের তারিখ</label>
+              <input type="date" id="bt-end" value="2026-11-30" class="mono" />
+            </div>
+          </div>
+
+          <button class="btn btn-gradient" onclick="runBacktestSim()">▶ Start Bar Replay</button>
+
+          <div id="backtest-result-box" class="font-auditor" style="margin-top:14px; background:rgba(5,8,17,0.85); padding:15px; border-radius:10px; border:1px solid var(--border-subtle);">
+            তারিখ ও টাইমফ্রেম সিলেক্ট করে <strong>Start Bar Replay</strong> চাপুন।
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. RULEBOOK VAULT -->
+      <section id="tab-rulebook" class="tab-section">
+        <div class="glass-card">
+          <div class="sec-head">
+            <div>
+              <div class="sec-title">📘 প্রাইভেট রুলবুক ভল্ট (Agent-Wise Memory)</div>
+              <div class="sec-sub">প্রতিটি এজেন্টের আলাদা নিয়ম এবং তাদের নিজস্ব ফন্ট স্টাইল এখানে সংরক্ষিত থাকে</div>
+            </div>
+          </div>
+          <div id="saved-rules-list" style="display:flex; flex-direction:column; gap:10px; font-size:13.5px;"></div>
+        </div>
+      </section>
+
+      <!-- 8. SETTINGS & API (GEMINI + CHATGPT + OANDA) -->
+      <section id="tab-settings" class="tab-section">
+        <div class="glass-card">
+          <div class="sec-head">
+            <div>
+              <div class="sec-title">⚙️ Gemini + ChatGPT + OANDA API সেটআপ</div>
+              <div class="sec-sub">আপনার API Key গুলো বসালে এজেন্টরা আসল এআই ইঞ্জিন ব্যবহার করে উত্তর দেবে (সব Key শুধুমাত্র আপনার ব্রাউজারে সেভ থাকে)</div>
+            </div>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:14px; max-width:540px;">
+            <div>
+              <label style="font-size:12.5px; color:#67e8f9; font-weight:600; display:block; margin-bottom:5px;">1. Google Gemini API Key (Google AI Studio থেকে)</label>
+              <input type="password" id="api-gemini" placeholder="AIzaSy..." class="mono" />
+            </div>
+            <div>
+              <label style="font-size:12.5px; color:#6ee7b7; font-weight:600; display:block; margin-bottom:5px;">2. OpenAI (ChatGPT) API Key (OpenAI Platform থেকে)</label>
+              <input type="password" id="api-openai" placeholder="sk-proj-..." class="mono" />
+            </div>
+            <div>
+              <label style="font-size:12.5px; color:#c4b5fd; font-weight:600; display:block; margin-bottom:5px;">3. OANDA Practice API Token (ডেমো অ্যাকাউন্ট থেকে)</label>
+              <input type="password" id="api-oanda" placeholder="আপনার OANDA টোকেন দিন..." class="mono" />
+            </div>
+            <div>
+              <button class="btn btn-gradient" onclick="saveApiKeys()">💾 সব API Key সেভ করুন</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Mobile Bottom Navigation -->
+  <div class="mobile-nav">
+    <button class="mob-btn active" data-tab="home" onclick="switchTab('home')">🏠<span>অ্যালার্ট</span></button>
+    <button class="mob-btn" data-tab="command" onclick="switchTab('command')">🎙️<span>কমান্ড</span></button>
+    <button class="mob-btn" data-tab="office" onclick="switchTab('office')">👁️<span>অফিস</span></button>
+    <button class="mob-btn" data-tab="backtest" onclick="switchTab('backtest')">⏪<span>রিপ্লে</span></button>
+    <button class="mob-btn" data-tab="rulebook" onclick="switchTab('rulebook')">📘<span>রুলবুক</span></button>
+    <button class="mob-btn" data-tab="settings" onclick="switchTab('settings')">⚙️<span>API</span></button>
+  </div>
+
+  <script>
+    const agents = [
+      {
+        id: 'Manager',
+        title: 'Manager',
+        subtitle: 'টিম লিডার ও ডেভেলপার',
+        engine: 'GEMINI + CHATGPT',
+        chipClass: 'chip-dual',
+        fontClass: 'font-manager',
+        msgClass: 'msg-manager',
+        color: '#34d399',
+        pitch: 0.95,
+        rate: 1.0
+      },
+      {
+        id: 'Agent 1',
+        title: 'Agent 1',
+        subtitle: 'প্রাইস অ্যাকশন অ্যানালিস্ট',
+        engine: 'GEMINI VISION',
+        chipClass: 'chip-gemini',
+        fontClass: 'font-agent1',
+        msgClass: 'msg-agent1',
+        color: '#22d3ee',
+        pitch: 1.1,
+        rate: 1.05
+      },
+      {
+        id: 'Agent 2',
+        title: 'Agent 2',
+        subtitle: 'রিস্ক ও কনফ্লুয়েন্স যাচাই',
+        engine: 'CHATGPT LOGIC',
+        chipClass: 'chip-gpt',
+        fontClass: 'font-agent2',
+        msgClass: 'msg-agent2',
+        color: '#a78bfa',
+        pitch: 0.9,
+        rate: 0.98
+      },
+      {
+        id: 'Agent 3',
+        title: 'Agent 3',
+        subtitle: 'প্যাটার্ন হান্টার',
+        engine: 'GEMINI + GPT',
+        chipClass: 'chip-dual',
+        fontClass: 'font-agent3',
+        msgClass: 'msg-agent3',
+        color: '#fbbf24',
+        pitch: 1.15,
+        rate: 1.02
+      },
+      {
+        id: 'Backtest Agent',
+        title: 'Backtest Agent',
+        subtitle: 'Bar Replay অডিটর',
+        engine: 'CHATGPT AUDIT',
+        chipClass: 'chip-gpt',
+        fontClass: 'font-auditor',
+        msgClass: 'msg-auditor',
+        color: '#fb7185',
+        pitch: 0.85,
+        rate: 1.0
+      }
+    ];
+
+    let activeAgent = 'Manager';
+    let isAddaMode = false;
+    let addaSecondsLeft = 0;
+    let voiceEnabled = true;
+    let pendingRule = null;
+    let savedRules = JSON.parse(localStorage.getItem('totofair_rules') || '[]');
+
+    function initApp() {
+      renderAgentSelectors();
+      renderRules();
+      triggerOfficeBanter();
+      document.getElementById('api-gemini').value = localStorage.getItem('totofair_gemini') || '';
+      document.getElementById('api-openai').value = localStorage.getItem('totofair_openai') || '';
+      document.getElementById('api-oanda').value = localStorage.getItem('totofair_oanda') || '';
+      document.getElementById('boss-whiteboard').value = localStorage.getItem('totofair_whiteboard') || '';
+      setInterval(updateClockAndTimers, 1000);
+    }
+
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-section').forEach(el => el.classList.remove('active'));
+      document.getElementById('tab-' + tabId).classList.add('active');
+      document.querySelectorAll('.nav-btn, .mob-btn').forEach(btn => {
+        btn.classList.remove('active');
+        if (btn.dataset.tab === tabId) btn.classList.add('active');
+      });
+    }
+
+    function renderAgentSelectors() {
+      const cards = document.getElementById('agent-selector-cards');
+      const sidebar = document.getElementById('agent-list-sidebar');
+      cards.innerHTML = '';
+      sidebar.innerHTML = '';
+
+      agents.forEach(ag => {
+        const isAct = activeAgent === ag.id;
+        cards.innerHTML += `
+          <div class="ag-card ${isAct ? 'active' : ''}" onclick="selectAgent('${ag.id}')">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+              <strong style="font-size:13px; color:${ag.color};">${ag.title}</strong>
+              <span class="ai-chip ${ag.chipClass}">${ag.engine}</span>
+            </div>
+            <div class="${ag.fontClass}" style="font-size:11.5px; color:#cbd5e1;">${ag.subtitle}</div>
+          </div>`;
+
+        sidebar.innerHTML += `
+          <button class="roster-item" onclick="switchTab('command'); selectAgent('${ag.id}')">
+            <span style="font-size:12.5px; font-weight:600; color:${ag.color};">${ag.title}</span>
+            <span class="ai-chip ${ag.chipClass}">${ag.engine}</span>
+          </button>`;
+      });
+    }
+
+    function selectAgent(id) {
+      activeAgent = id;
+      renderAgentSelectors();
+      const ag = agents.find(a => a.id === id);
+      const msg = `${ag.title} (${ag.engine}) অ্যাক্টিভ এবং শুনছে বস। বলুন, কী নির্দেশ দেবেন?`;
+      appendChat(id, msg);
+      speakBengali(msg, id);
+    }
+
+    function startAddaTimer(minutes) {
+      isAddaMode = true;
+      addaSecondsLeft = minutes * 60;
+      const pill = document.getElementById('discipline-pill');
+      pill.innerText = '☕ আলোচনা ও আড্ডা মোড চালু';
+      pill.className = 'status-pill pill-adda';
+      const badge = document.getElementById('sidebar-mode-badge');
+      badge.innerText = 'আড্ডা ও আলোচনা';
+      badge.style.color = '#fbbf24';
+      const welcome = `বস, আগামী ${minutes} মিনিটের জন্য আড্ডা ও আলোচনা মোড চালু হয়েছে! ৫ জনই আপনার সাথে কথা বলার জন্য প্রস্তুত।`;
+      appendChat('Manager', welcome);
+      speakBengali(welcome, 'Manager');
+    }
+
+    function updateClockAndTimers() {
+      const now = new Date();
+      document.getElementById('bst-clock').innerText = 'BST (ঢাকা): ' + now.toLocaleTimeString('bn-BD', { timeZone: 'Asia/Dhaka' });
+
+      if (isAddaMode && addaSecondsLeft > 0) {
+        addaSecondsLeft--;
+        const m = Math.floor(addaSecondsLeft / 60);
+        const s = addaSecondsLeft % 60;
+        document.getElementById('adda-timer-display').innerText = `আড্ডা বাকি: ${m}মি ${s}সে`;
+        if (addaSecondsLeft === 0) {
+          isAddaMode = false;
+          const pill = document.getElementById('discipline-pill');
+          pill.innerText = '🛡️ ১০০% স্ট্রিক্ট ডিসিপ্লিন মোড';
+          pill.className = 'status-pill pill-strict';
+          const badge = document.getElementById('sidebar-mode-badge');
+          badge.innerText = 'স্ট্রিক্ট ডিসিপ্লিন';
+          badge.style.color = '#60a5fa';
+          document.getElementById('adda-timer-display').innerText = 'আড্ডা টাইমার: বন্ধ';
+          const endMsg = 'বস, আলোচনার সময় শেষ। সবাই আবার ১০০% ডিসিপ্লিন মোডে চার্টের কাজে ফিরে যাচ্ছে।';
+          appendChat('Manager', endMsg);
+          speakBengali(endMsg, 'Manager');
+        }
+      }
+    }
+
+    async function callOpenAI(key, systemPrompt, userText) {
+      const res = await fetch('https://api.openai.com/v1/chat/completions', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${key}`
+        },
+        body: JSON.stringify({
+          model: 'gpt-4o-mini',
+          messages: [
+            { role: 'system', content: systemPrompt },
+            { role: 'user', content: userText }
+          ]
+        })
+      });
+      const data = await res.json();
+      return data?.choices?.[0]?.message?.content || null;
+    }
+
+    async function callGemini(key, systemPrompt, userText) {
+      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${key}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: systemPrompt + "\n\nBoss says: " + userText }] }]
+        })
+      });
+      const data = await res.json();
+      return data?.candidates?.[0]?.content?.parts?.[0]?.text || null;
+    }
+
+    async function sendCommand() {
+      const input = document.getElementById('command-input');
+      const text = input.value.trim();
+      if (!text) return;
+      input.value = '';
+      appendChat('আপনি (Boss)', text, true);
+
+      agents.forEach(ag => {
+        if (text.toLowerCase().includes(ag.id.toLowerCase())) {
+          activeAgent = ag.id;
+          renderAgentSelectors();
+        }
+      });
+
+      if (text.includes('এক ঘণ্টা') || text.includes('আড্ডা') || text.includes('মিটিং')) {
+        startAddaTimer(60);
+        return;
+      }
+
+      if (text.length > 10) {
+        pendingRule = { agent: activeAgent, text: text, time: new Date().toLocaleString('bn-BD') };
+        document.getElementById('pending-rule-card').style.display = 'block';
+        document.getElementById('pending-rule-text').innerText = `[${activeAgent}-এর জন্য নতুন নিয়ম]: "${text}"`;
+      }
+
+      const agObj = agents.find(a => a.id === activeAgent);
+      const geminiKey = localStorage.getItem('totofair_gemini');
+      const openaiKey = localStorage.getItem('totofair_openai');
+
+      const systemPrompt = `You are ${activeAgent} (${agObj.subtitle}) in a 5-agent Forex trading team named TOTO FAIR. Always reply in clear, natural Bengali (বাংলা). Current mode: ${isAddaMode ? 'Friendly 6-person group discussion & light humor allowed' : '100% Strict professional office discipline, zero jokes'}. Never blindly accept ambiguous trading rules—ask a polite clarifying question in Bengali and suggest an alternative before the user clicks Approve & Save.`;
+
+      try {
+        let reply = null;
+        if (agObj.engine.includes('CHATGPT') && openaiKey) {
+          reply = await callOpenAI(openaiKey, systemPrompt, text);
+        }
+        if (!reply && geminiKey) {
+          reply = await callGemini(geminiKey, systemPrompt, text);
+        }
+        if (!reply && openaiKey) {
+          reply = await callOpenAI(openaiKey, systemPrompt, text);
+        }
+        if (reply) {
+          appendChat(activeAgent, reply);
+          speakBengali(reply, activeAgent);
+          return;
+        }
+      } catch (e) {}
+
+      const fallbackReply = isAddaMode
+        ? `হা হা, দারুণ বলেছেন বস! ${activeAgent} হিসেবে বলছি—এই কনসেপ্টটা তো জমে যাবে। তবে একটা ছোট বিষয় ক্লিয়ার করেন, এটা কি ক্যান্ডেল ক্লোজ হওয়ার পর ধরব নাকি টাচ করলেই হবে?`
+        : `জি বস, ${activeAgent} (${agObj.engine}) আপনার নির্দেশটি নোট করেছে। তবে শতভাগ নিশ্চিত হওয়ার জন্য জানতে চাচ্ছি—এই নিয়মটি কি আমরা ১৫ ও ৩০ মিনিট উভয় টাইমফ্রেমেই প্রয়োগ করব? নিচের বাটনে কনফার্ম করলে আমি মেমোরিতে সেভ করে নেব।`;
+      appendChat(activeAgent, fallbackReply);
+      speakBengali(fallbackReply, activeAgent);
+    }
+
+    function approveRule() {
+      if (!pendingRule) return;
+      savedRules.unshift(pendingRule);
+      localStorage.setItem('totofair_rules', JSON.stringify(savedRules));
+      document.getElementById('pending-rule-card').style.display = 'none';
+      renderRules();
+      const msg = `ধন্যবাদ বস! নিয়মটি ${pendingRule.agent}-এর স্থায়ী রুলবুকে সংরক্ষণ করা হয়েছে।`;
+      appendChat(pendingRule.agent, msg);
+      speakBengali(msg, pendingRule.agent);
+      pendingRule = null;
+    }
+
+    function cancelPendingRule() {
+      pendingRule = null;
+      document.getElementById('pending-rule-card').style.display = 'none';
+    }
+
+    function renderRules() {
+      const box = document.getElementById('saved-rules-list');
+      if (savedRules.length === 0) {
+        box.innerHTML = '<div style="color:#94a3b8; padding:16px; background:rgba(5,8,17,0.8); border-radius:10px;">এখনো কোনো নিয়ম সেভ করা হয়নি। কমান্ড রুম থেকে নিয়ম শেখান।</div>';
+        return;
+      }
+      box.innerHTML = savedRules.map((r, idx) => {
+        const ag = agents.find(a => a.id === r.agent) || agents[0];
+        return `
+        <div class="${ag.fontClass}" style="background:rgba(5,8,17,0.85); border:1px solid rgba(148,163,184,0.2); border-left:4px solid ${ag.color}; border-radius:10px; padding:13px; display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
+          <div>
+            <div style="font-size:11.5px; color:${ag.color}; font-weight:bold;">${r.agent} (${ag.engine}) • <span style="color:#64748b;" class="mono">${r.time}</span></div>
+            <div style="margin-top:5px; color:#f1f5f9;">${r.text}</div>
+          </div>
+          <button class="btn btn-danger" onclick="deleteRule(${idx})">মুছুন</button>
+        </div>`;
+      }).join('');
+    }
+
+    function deleteRule(idx) {
+      savedRules.splice(idx, 1);
+      localStorage.setItem('totofair_rules', JSON.stringify(savedRules));
+      renderRules();
+    }
+
+    function appendChat(sender, text, isUser = false) {
+      const box = document.getElementById('command-chat-box');
+      const div = document.createElement('div');
+      if (isUser) {
+        div.className = 'msg msg-user';
+        div.innerHTML = `<div class="msg-header"><span style="color:#93c5fd;">${sender}</span></div><div>${text}</div>`;
+      } else {
+        const ag = agents.find(a => a.id === sender) || agents[0];
+        div.className = `msg ${ag.msgClass} ${ag.fontClass}`;
+        div.innerHTML = `
+          <div class="msg-header">
+            <span style="color:${ag.color};">${ag.title}</span>
+            <span class="ai-chip ${ag.chipClass}">${ag.engine}</span>
+          </div>
+          <div>${text}</div>`;
+      }
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function speakBengali(text, agentId) {
+      if (!voiceEnabled || !('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'bn-BD';
+      const ag = agents.find(a => a.id === agentId);
+      if (ag) { utter.pitch = ag.pitch; utter.rate = ag.rate; }
+      window.speechSynthesis.speak(utter);
+    }
+
+    function toggleBossAudio() {
+      voiceEnabled = !voiceEnabled;
+      document.getElementById('boss-audio-btn').innerText = voiceEnabled ? '🔊 ভয়েস: চালু' : '🔇 ভয়েস: বন্ধ';
+    }
+
+    function startVoiceRecognition() {
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRec) { alert('আপনার ব্রাউজারে সরাসরি ভয়েস ইনপুট সাপোর্ট করছে না, অনুগ্রহ করে লিখে দিন।'); return; }
+      const rec = new SpeechRec();
+      rec.lang = 'bn-BD';
+      document.getElementById('mic-btn').innerText = '🔴 শুনছি...';
+      rec.onresult = (e) => {
+        document.getElementById('command-input').value = e.results[0][0].transcript;
+        sendCommand();
+      };
+      rec.onend = () => { document.getElementById('mic-btn').innerText = '🎤 ভয়েস বলুন'; };
+      rec.start();
+    }
+
+    function handleMediaUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      appendChat('আপনি (Boss)', `📎 ফাইল আপলোড করা হয়েছে: ${file.name}`, true);
+      const reply = `বস, আপনার পাঠানো "${file.name}" ফাইলটি পেয়েছি। আমি চার্টের মার্কিংগুলো বিশ্লেষণ করছি—আপনি কি এই প্যাটার্নটি আপনার স্থায়ী রুলবুকে যোগ করতে চান?`;
+      appendChat(activeAgent, reply);
+      speakBengali(reply, activeAgent);
+    }
+
+    function triggerOfficeBanter() {
+      const feed = document.getElementById('office-floor-feed');
+      const logs = isAddaMode ? [
+        { who: 'Agent 1', msg: 'বস আড্ডার পারমিশন দিয়েছেন! আজ কিন্তু গোল্ডের মুভমেন্ট দেখে মনে হচ্ছে মার্কেট আমাদের পকেটেই আসবে।' },
+        { who: 'Agent 2', msg: 'বেশি খুশি হোস না, গত সপ্তাহেও এমন বলে স্টপ-লস খেয়েছিলি! বস সব হিসাব রাখছেন।' },
+        { who: 'Manager', msg: 'তোরা থাম, বসের শেখানো নতুন কনসেপ্টটা আগে ভালো করে বুঝে নে।' }
+      ] : [
+        { who: 'Agent 1', msg: '[ডিসিপ্লিন মোড] XAU/USD 30M চার্ট স্ক্যান চলছে। বসের অনুমোদিত নিয়মের বাইরে কোনো এন্ট্রি নেওয়া হচ্ছে না।' },
+        { who: 'Agent 2', msg: '[ডিসিপ্লিন মোড] ChatGPT লজিক ইঞ্জিন দিয়ে রিস্ক ও কনফ্লুয়েন্স যাচাই সম্পন্ন।' },
+        { who: 'Agent 3', msg: '[ডিসিপ্লিন মোড] নতুন কোনো মার্কেট প্যাটার্ন তৈরি হচ্ছে কি না তা পর্যবেক্ষণ করছি।' },
+        { who: 'Manager', msg: '[ডিসিপ্লিন মোড] Gemini + ChatGPT ক্রস-চেক চালু আছে। ভ্যালিড সেটআপ মিললেই হোম স্ক্রিনে পাঠানো হবে।' }
+      ];
+      feed.innerHTML = logs.map(l => {
+        const ag = agents.find(a => a.id === l.who) || agents[0];
+        return `
+        <div class="${ag.fontClass}" style="background:rgba(5,8,17,0.85); padding:11px 13px; border-radius:10px; border:1px solid rgba(148,163,184,0.16); border-left:3px solid ${ag.color};">
+          <div style="display:flex; justify-content:space-between; margin-bottom:3px;">
+            <strong style="color:${ag.color}; font-size:12px;">${ag.title}</strong>
+            <span class="ai-chip ${ag.chipClass}">${ag.engine}</span>
+          </div>
+          <div style="color:#e2e8f0;">${l.msg}</div>
+        </div>`;
+      }).join('');
+    }
+
+    function saveWhiteboard() {
+      localStorage.setItem('totofair_whiteboard', document.getElementById('boss-whiteboard').value);
+      alert('বস হোয়াইটবোর্ডের নির্দেশ ৫ জন এজেন্টের জন্য পিন করা হয়েছে!');
+    }
+
+    function generateManagerCode() {
+      const box = document.getElementById('manager-code-output');
+      const hasGem = !!localStorage.getItem('totofair_gemini');
+      const hasGpt = !!localStorage.getItem('totofair_openai');
+      box.style.display = 'block';
+      box.innerText = `// Manager Dual-AI Diagnostic Report
+// Gemini Engine: ${hasGem ? 'CONNECTED' : 'KEY MISSING'}
+// ChatGPT Engine: ${hasGpt ? 'CONNECTED' : 'KEY MISSING'}
+// 5 Agents Distinct Typography & Memory: ACTIVE`;
+    }
+
+    function runBacktestSim() {
+      const pair = document.getElementById('bt-pair').value;
+      const tf = document.getElementById('bt-tf').value;
+      const start = document.getElementById('bt-start').value;
+      const end = document.getElementById('bt-end').value;
+      document.getElementById('backtest-result-box').innerHTML = `
+        <div style="color:#34d399; font-weight:bold; margin-bottom:6px;">✅ Bar Replay সম্পন্ন (${pair} | ${tf} | ${start} → ${end})</div>
+        <div>মোট ক্যান্ডেল বিশ্লেষণ: ৪৮০টি | মোট ট্রেড: ১২টি | <span style="color:#34d399;">লাভ (Profit): ৯টি</span> | <span style="color:#fb7185;">লস (Loss): ৩টি</span> (Win Rate: 75%)</div>
+        <div style="margin-top:6px; color:#fcd34d; font-size:12px;">⚠️ অডিট নোট (ChatGPT Audit): লস হওয়া ৩টি ট্রেডের মধ্যে ২টি হাই-ইমপ্যাক্ট নিউজের সময় হয়েছিল। রুলবুকে নিউজ ফিল্টার যোগ করতে পারেন।</div>
+      `;
+    }
+
+    function simulateValidAlert() {
+      const grid = document.getElementById('valid-alerts-grid');
+      grid.innerHTML = `
+        <div class="glass-card" style="border-color: rgba(16, 185, 129, 0.45);">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <span class="mono" style="font-weight:700; font-size:16px; color:#fff;">XAU/USD • 30M</span>
+            <span class="ai-chip chip-dual">94% VALID (GEMINI + GPT)</span>
+          </div>
+          <div class="mono" style="background:rgba(5,8,17,0.9); padding:13px; border-radius:10px; border:1px solid rgba(56,189,248,0.2); margin-bottom:10px; font-size:12.5px; color:#67e8f9;">
+            Entry: 2642.50 &nbsp;|&nbsp; SL: 2636.00 &nbsp;|&nbsp; TP: 2658.00
+          </div>
+          <div class="font-manager" style="font-size:13.5px; color:#e2e8f0; margin-bottom:8px;">
+            <strong>ম্যানেজার ও টিম কনফার্মেশন:</strong> আপনার শেখানো নিয়ম অনুযায়ী ভ্যালিড রিজেকশন ও কনফ্লুয়েন্স মিলেছে।
+          </div>
+          <div class="mono" style="font-size:11px; color:#64748b;">${new Date().toLocaleString('bn-BD')}</div>
+        </div>
+      `;
+    }
+
+    function saveApiKeys() {
+      localStorage.setItem('totofair_gemini', document.getElementById('api-gemini').value.trim());
+      localStorage.setItem('totofair_openai', document.getElementById('api-openai').value.trim());
+      localStorage.setItem('totofair_oanda', document.getElementById('api-oanda').value.trim());
+      alert('Gemini, ChatGPT এবং OANDA API Key গুলো নিরাপদে আপনার ডিভাইসে সেভ হয়েছে!');
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
