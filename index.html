@@ -4,7 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>TOTO FAIR - AI Multi-Agent Forex Command</title>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2338bdf8'/%3E%3Cstop offset='100%25' stop-color='%2300e676'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M10 18 H56 L50 28 H38 V82 L28 72 V28 H16 Z M54 22 H86 L80 32 H64 V46 H78 L72 56 H64 V72 L54 82 Z' fill='none' stroke='url(%23g)' stroke-width='4'/%3E%3C/svg%3E">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:Segoe UI,Arial,sans-serif}
 body{background:#0b0e14;color:#e0e6ed;height:100vh;display:flex;flex-direction:column;overflow:hidden}
@@ -12,23 +11,25 @@ body{background:#0b0e14;color:#e0e6ed;height:100vh;display:flex;flex-direction:c
 .brand-box{display:flex;align-items:center;gap:10px}
 .brand-title{font-size:15px;font-weight:800;letter-spacing:1.2px;background:linear-gradient(90deg,#38bdf8,#00e676);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
 .brand-sub{font-size:9px;color:#787b86;letter-spacing:1.5px;text-transform:uppercase}
-button{background:#1e222d;color:#d1d4dc;border:1px solid #2a2e39;padding:5px 10px;border-radius:4px;cursor:pointer;font-size:12px;transition:0.2s}
+button{background:#1e222d;color:#d1d4dc;border:1px solid #2a2e39;padding:6px 10px;border-radius:4px;cursor:pointer;font-size:12px;transition:0.2s}
 button:hover{border-color:#00e676;color:#fff}
 .wrap{display:flex;flex:1;height:calc(100vh - 52px);overflow:hidden}
-.left{width:230px;background:#131722;border-right:1px solid #2a2e39;overflow-y:auto;padding:10px;flex-shrink:0}
+.left{width:240px;background:#131722;border-right:1px solid #2a2e39;overflow-y:auto;padding:10px;flex-shrink:0}
 .center{flex:1;overflow-y:auto;padding:10px;display:flex;flex-direction:column;gap:8px}
 .right{width:290px;background:#131722;border-left:1px solid #2a2e39;overflow-y:auto;padding:10px;display:flex;flex-direction:column;gap:8px;flex-shrink:0}
 .hide{display:none!important}
-.sec{font-size:11px;color:#787b86;margin:8px 0 5px;font-weight:bold;text-transform:uppercase}
-.agent{padding:7px 8px;background:#0b0e14;border-radius:4px;margin-bottom:5px;border-left:3px solid #00e676;font-size:12px;display:flex;justify-content:space-between;align-items:center}
-.fbtn{width:100%;text-align:left;background:#0b0e14;margin-bottom:5px;padding:7px 8px}
-.fbox{background:#1e222d;border:1px solid #2a2e39;border-radius:4px;padding:8px;font-size:12px;color:#b2b5be;line-height:1.4}
+.sec{font-size:11px;color:#787b86;margin:10px 0 6px;font-weight:bold;text-transform:uppercase}
+.nav-item{width:100%;text-align:left;background:#0b0e14;margin-bottom:5px;padding:8px 10px;border-left:3px solid #00e676;display:flex;justify-content:space-between;align-items:center;font-weight:500}
+.nav-item.active{background:#1e293b;border-color:#38bdf8;color:#38bdf8}
+.nav-item.folder{border-left-color:#787b86}
+.nav-item.folder.active{border-left-color:#00e676;color:#00e676}
 .news{background:rgba(255,82,82,0.12);border:1px solid #ff5252;color:#ff8a80;padding:7px 10px;border-radius:4px;font-size:12px}
-.setup{background:rgba(0,230,118,0.08);border:1px solid #00e676;padding:8px 10px;border-radius:4px;font-size:12px}
-.chart-wrap{background:#080a0f;border:1px solid #2a2e39;border-radius:4px;flex:1;padding:8px;display:flex;flex-direction:column;min-height:320px}
+.panel-box{background:#131722;border:1px solid #2a2e39;border-radius:6px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.panel-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #2a2e39;padding-bottom:6px}
+.chart-wrap{background:#080a0f;border:1px solid #2a2e39;border-radius:4px;flex:1;padding:8px;display:flex;flex-direction:column;min-height:360px}
 .tf-btn{padding:3px 7px;font-size:11px}
 .tf-btn.active{background:#2962ff;color:#fff;border-color:#2962ff}
-.tv-box{flex:1;margin:8px 0;border-radius:4px;overflow:hidden;min-height:240px}
+.tv-box{flex:1;margin:8px 0;border-radius:4px;overflow:hidden;min-height:280px}
 .chat{flex:1;background:#0b0e14;border:1px solid #2a2e39;border-radius:4px;padding:8px;overflow-y:auto;min-height:200px;display:flex;flex-direction:column;gap:6px}
 .msg{padding:7px 9px;border-radius:5px;font-size:12px;max-width:90%;line-height:1.4}
 .user{background:#2962ff;align-self:flex-end;color:#fff}
@@ -45,26 +46,20 @@ input{flex:1;background:#0b0e14;border:1px solid #2a2e39;color:#fff;padding:7px;
 
 <div class="top">
   <div style="display:flex;align-items:center;gap:10px">
-    <button id="btnL">☰ Agents</button>
+    <button id="btnL">☰ Menu</button>
     <div class="brand-box">
-      <svg width="34" height="34" viewBox="0 0 100 100" xmlns="http://w3.org">
+      <svg width="32" height="32" viewBox="0 0 100 100" xmlns="http://w3.org">
         <defs>
           <linearGradient id="tfGrad" x1="0%" y1="0%" x2="100%" y2="100%">
             <stop offset="0%" stop-color="#38bdf8"/>
             <stop offset="100%" stop-color="#00e676"/>
           </linearGradient>
         </defs>
-        <path d="M8 16 H56 L50 26 H37 V84 L27 74 V26 H14 Z" fill="none" stroke="url(#tfGrad)" stroke-width="3.5"/>
-        <path d="M53 20 H88 L82 30 H63 V44 H78 L72 54 H63 V74 L53 84 Z" fill="none" stroke="url(#tfGrad)" stroke-width="3.5"/>
-        <line x1="45" y1="32" x2="45" y2="56" stroke="#00e676" stroke-width="2"/>
-        <rect x="42" y="38" width="6" height="12" fill="#00e676"/>
-        <line x1="58" y1="12" x2="58" y2="40" stroke="#38bdf8" stroke-width="2"/>
-        <rect x="55" y="18" width="6" height="14" fill="#38bdf8"/>
-        <polyline points="22,64 34,52 45,58 62,36" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
-        <circle cx="22" cy="64" r="3" fill="#00e676"/>
-        <circle cx="34" cy="52" r="3" fill="#38bdf8"/>
-        <circle cx="45" cy="58" r="3" fill="#00e676"/>
-        <circle cx="62" cy="36" r="3" fill="#38bdf8"/>
+        <path d="M8 16 H56 L50 26 H37 V84 L27 74 V26 H14 Z" fill="none" stroke="url(#tfGrad)" stroke-width="4"/>
+        <path d="M53 20 H88 L82 30 H63 V44 H78 L72 54 H63 V74 L53 84 Z" fill="none" stroke="url(#tfGrad)" stroke-width="4"/>
+        <line x1="45" y1="32" x2="45" y2="56" stroke="#00e676" stroke-width="3"/>
+        <line x1="58" y1="12" x2="58" y2="40" stroke="#38bdf8" stroke-width="3"/>
+        <polyline points="22,64 34,52 45,58 62,36" fill="none" stroke="#38bdf8" stroke-width="3"/>
       </svg>
       <div>
         <div class="brand-title">TOTO FAIR</div>
@@ -74,34 +69,42 @@ input{flex:1;background:#0b0e14;border:1px solid #2a2e39;color:#fff;padding:7px;
   </div>
   <div style="display:flex;align-items:center;gap:8px">
     <span style="color:#00e676;font-size:11px;font-weight:bold">● XAUUSD LIVE</span>
-    <button id="btnR">💬 Chat & Voice</button>
+    <button id="btnR">💬 Command</button>
   </div>
 </div>
 
 <div class="wrap">
   <div class="left" id="L">
-    <div class="sec" style="margin-top:0">5 Active Agents</div>
-    <div class="agent"><span>📊 Chart Analyzer 1</span><span>🟢</span></div>
-    <div class="agent"><span>📊 Chart Analyzer 2</span><span>🟢</span></div>
-    <div class="agent"><span>📊 Chart Analyzer 3</span><span>🟢</span></div>
-    <div class="agent" style="border-color:#2962ff"><span>🧠 Manager Agent</span><span>🔵</span></div>
-    <div class="agent" style="border-color:#ffb74d"><span>⏪ Backtest Auditor</span><span>🟠</span></div>
+    <div class="sec" style="margin-top:0">AI Agents (Click to Open)</div>
+    <button class="nav-item active" data-view="sr"><span>1. Support & Resistance</span><span>🟢</span></button>
+    <button class="nav-item" data-view="fvg"><span>2. Fair Value Gap</span><span>🟢</span></button>
+    <button class="nav-item" data-view="liq"><span>3. Liquidity</span><span>🟢</span></button>
+    <button class="nav-item" data-view="mgr" style="border-left-color:#2962ff"><span>4. Manager</span><span>🔵</span></button>
+    <button class="nav-item" data-view="aud" style="border-left-color:#ffb74d"><span>5. Backtest Audit</span><span>🟠</span></button>
 
-    <div class="sec">Folders</div>
-    <button class="fbtn" data-f="news">📰 USD News Filter</button>
-    <button class="fbtn" data-f="pat">🧩 Pattern Store</button>
-    <button class="fbtn" data-f="idea">💡 Manager Ideas</button>
-    <button class="fbtn" data-f="aud">📝 Audit Log</button>
-    <div class="fbox" id="fbox">Click a folder to inspect details.</div>
+    <div class="sec">System Folders</div>
+    <button class="nav-item folder" data-view="news"><span>6. USD News Filter</span><span>📰</span></button>
+    <button class="nav-item folder" data-view="pat"><span>7. Pattern Store (Chart)</span><span>📈</span></button>
+    <button class="nav-item folder" data-view="idea"><span>8. Manager Ideas</span><span>💡</span></button>
+    <button class="nav-item folder" data-view="log"><span>9. Audit Log</span><span>📝</span></button>
   </div>
 
   <div class="center">
-    <div class="news"><b>⚠️ NEWS RULE:</b> Trading locked 30m before & 30m after USD High-Impact News.</div>
-    <div class="setup"><b style="color:#00e676">✅ VALID SETUP ALERTS</b> — 3 Analyzer Agents scanning XAUUSD (OANDA).</div>
+    <div class="news"><b>⚠️ NEWS FILTER:</b> Trading locked 30 mins before & after USD High-Impact News.</div>
+
+    <div class="panel-box" id="agentDetailBox">
+      <div class="panel-head">
+        <strong style="color:#38bdf8;font-size:13px" id="viewTitle">1. Support & Resistance Agent — Live Workspace</strong>
+        <span style="font-size:11px;color:#00e676" id="viewBadge">ACTIVE SCANNING</span>
+      </div>
+      <p style="font-size:12px;color:#cbd5e1;line-height:1.5" id="viewDesc">
+        Monitoring OANDA XAUUSD key daily/4H/30M Support & Resistance zones. Marking bounce & breakout levels automatically.
+      </p>
+    </div>
 
     <div class="chart-wrap">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:5px">
-        <b style="font-size:12px">📈 XAUUSD (Gold) - OANDA</b>
+        <b style="font-size:12px" id="chartHeader">📈 XAUUSD (Gold) - OANDA Live Feed</b>
         <div>
           <button class="tf-btn" data-t="1M" data-tv="M">1M</button>
           <button class="tf-btn" data-t="1W" data-tv="W">1W</button>
@@ -124,8 +127,8 @@ input{flex:1;background:#0b0e14;border:1px solid #2a2e39;color:#fff;padding:7px;
   </div>
 
   <div class="right" id="R">
-    <div class="sec" style="margin-top:0">Command Center (Bangla / English)</div>
-    <div class="chat" id="cbox"><div class="msg bot">All 5 agents are active. Ready for your command, Boss!</div></div>
+    <div class="sec" style="margin-top:0">Boss Command (Bangla / English)</div>
+    <div class="chat" id="cbox"><div class="msg bot">All 5 agents are online. Click any agent or folder on the left to inspect its live workspace!</div></div>
     <div class="inp">
       <input id="cin" placeholder="Type command...">
       <button class="red" id="vbtn" title="Voice">🎤</button>
@@ -134,9 +137,14 @@ input{flex:1;background:#0b0e14;border:1px solid #2a2e39;color:#fff;padding:7px;
   </div>
 </div>
 
-<script src="https://tradingview.com"></script>
+<script type="text/javascript" src="https://tradingview.com"></script>
 <script>
-function loadChart(interval) {
+var currentInterval = "30";
+var fullTradingViewMode = false;
+
+function loadChart(interval, fullTools) {
+  currentInterval = interval;
+  fullTradingViewMode = fullTools;
   document.getElementById('tvChart').innerHTML = "";
   new TradingView.widget({
     "autosize": true,
@@ -148,14 +156,19 @@ function loadChart(interval) {
     "locale": "en",
     "toolbar_bg": "#131722",
     "enable_publishing": false,
-    "hide_top_toolbar": true,
-    "save_image": false,
+    "hide_top_toolbar": !fullTools,
+    "hide_side_toolbar": !fullTools,
+    "allow_symbol_change": fullTools,
+    "details": fullTools,
+    "hotlist": false,
+    "calendar": false,
+    "save_image": true,
     "container_id": "tvChart"
   });
 }
 
 window.onload = function() {
-  loadChart("30");
+  loadChart("30", false);
 
   document.getElementById('btnL').onclick = function() {
     document.getElementById('L').classList.toggle('hide');
@@ -164,20 +177,14 @@ window.onload = function() {
     document.getElementById('R').classList.toggle('hide');
   };
 
-  var tfs = document.querySelectorAll('.tf-btn');
-  for(var i=0; i<tfs.length; i++){
-    tfs[i].onclick = function() {
-      for(var j=0; j<tfs.length; j++) tfs[j].classList.remove('active');
-      this.classList.add('active');
-      var label = this.getAttribute('data-t');
-      var tvInt = this.getAttribute('data-tv');
-      document.getElementById('bts').innerText = "Auditor Ready (" + label + ")";
-      loadChart(tvInt);
-    };
-  }
-
-  var folders = {
-    news: "<b>📰 USD News Filter:</b> Trading locked 30m before & after high-impact USD news.",
-    pat: "<b>🧩 Pattern Store:</b> Newly discovered XAUUSD patterns saved here.",
-    idea: "<b>💡 Manager Ideas:</b> Code & strategy optimization notes from Manager Agent.",
-    aud: "<b>📝 Audit Log:</b> Backtest mistake records for review."
+  var views = {
+    sr: {
+      title: "1. Support & Resistance Agent — Live Workspace",
+      badge: "ANALYZING LEVELS",
+      desc: "Scanning OANDA XAUUSD major Support & Resistance zones. Watching price reaction at key horizontal levels.",
+      fullChart: false,
+      chartTitle: "📈 XAUUSD (Gold) - Support & Resistance View"
+    },
+    fvg: {
+      title: "2. Fair Value Gap (FVG) Agent — Live Workspace",
+      badge: "IMBALANCE SCANNER",
